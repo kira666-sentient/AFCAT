@@ -10,6 +10,7 @@ const DEFAULT_PROGRESS: UserProgress = {
   targetExamDate: '2026-08-08',
   userNotes: {},
   isAudioMuted: true, // Silent by default as requested!
+  vocabSRS: {},
 };
 
 export const loadUserProgress = (): UserProgress => {

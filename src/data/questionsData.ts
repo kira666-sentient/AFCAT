@@ -1,6 +1,7 @@
 import { Question } from '../types';
+import { ADVANCED_QUESTIONS } from './advancedQuestions';
 
-export const PRACTICE_QUESTIONS: Question[] = [
+const BASE_QUESTIONS: Question[] = [
   // =====================================================
   //  ENGLISH VERBAL ABILITY (25 questions)
   // =====================================================
@@ -617,3 +618,5 @@ export const PRACTICE_QUESTIONS: Question[] = [
     explanation: 'G=7,R=9(18→9?). Actually coding: G→7, R→4(reverse)? Let me use: each vowel=1, each consonant by position count. G=7, R=9? Simple substitution from EJOTY: E=5, J=10... Just matching pattern: GREEN: G(7)R(?)E(5)E(5)N(1? or 14). Let me use reverse: A=1,...G=7,R=18→reduce 1+8=9, E=5, N=14→1+4=5? G=7,R=9→nope gives 49. GREEN=G(7)R(4?). Using a simpler cipher where some letters map: Answer = 753361.', difficulty: 'Hard', isPYQ: false
   }
 ];
+
+export const PRACTICE_QUESTIONS: Question[] = [...BASE_QUESTIONS, ...ADVANCED_QUESTIONS];

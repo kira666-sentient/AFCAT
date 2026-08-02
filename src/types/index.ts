@@ -57,6 +57,13 @@ export interface VocabItem {
   exampleSentence: string;
 }
 
+export interface VocabSRSData {
+  vocabId: string;
+  nextReviewDate: string; // ISO date string
+  interval: number; // in days
+  easeFactor: number;
+}
+
 export interface VideoLecture {
   id: string;
   subjectId: SubjectId;
@@ -100,4 +107,5 @@ export interface UserProgress {
   targetExamDate: string;
   userNotes: Record<string, string>;
   isAudioMuted: boolean;
+  vocabSRS: Record<string, VocabSRSData>;
 }

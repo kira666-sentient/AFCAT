@@ -9,7 +9,7 @@ import { FormulaCheatsheet } from './components/FormulaCheatsheet';
 import { VideoRoom } from './components/VideoRoom';
 import { RecommendedBooks } from './components/RecommendedBooks';
 
-import { SubjectId, TopicStatus, MockTestResult, UserProgress } from './types';
+import { SubjectId, TopicStatus, MockTestResult, UserProgress, VocabSRSData } from './types';
 import { SYLLABUS_TOPICS } from './data/syllabusMasterData';
 import { loadUserProgress, saveUserProgress, updateTopicStatusInStorage, saveMockTestResultInStorage } from './utils/storage';
 
@@ -29,6 +29,20 @@ export function App() {
   const handleSaveMockResult = (result: MockTestResult) => {
     const updated = saveMockTestResultInStorage(result);
     setUserProgress(updated);
+  };
+
+  const handleUpdateSRS = (vocabId: string, srsData: VocabSRSData) => {
+    setUserProgress(prev => {
+      const updated = {
+        ...prev,
+        vocabSRS: {
+          ...prev.vocabSRS,
+          [vocabId]: srsData
+        }
+      };
+      saveUserProgress(updated);
+      return updated;
+    });
   };
 
   const handleStartStudy = (subjectId: SubjectId) => {
@@ -52,7 +66,20 @@ export function App() {
   }, [activeTab]);
 
   return (
-    <div className="min-h-screen relative text-slate-800 flex flex-col selection:bg-sky-200 selection:text-sky-900">
+    <>
+      {/* Mobile Blocker */}
+      <div className="lg:hidden fixed inset-0 z-[9999] bg-slate-900 text-white flex flex-col items-center justify-center p-8 text-center">
+        <div className="text-7xl mb-6">🚫</div>
+        <h1 className="text-4xl md:text-5xl font-black mb-4 text-rose-500 tracking-tight">
+          GAREEB OPEN ON PC
+        </h1>
+        <p className="text-slate-400 text-lg">
+          This AFCAT Simulator is designed strictly for serious aspirants on desktop and laptop screens.
+        </p>
+      </div>
+
+      {/* Main App Container */}
+      <div className="hidden lg:block min-h-screen relative text-slate-800 flex flex-col selection:bg-sky-200 selection:text-sky-900">
       
       {/* Calm Animated CSS Background */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-serene-anim">
@@ -102,7 +129,7 @@ export function App() {
           )}
 
           {activeTab === 'defence' && <DefenceVault />}
-          {activeTab === 'vocab' && <VocabDeck />}
+          {activeTab === 'vocab' && <VocabDeck vocabSRS={userProgress.vocabSRS || {}} onUpdateSRS={handleUpdateSRS} />}
           {activeTab === 'formulas' && <FormulaCheatsheet />}
           {activeTab === 'videos' && <VideoRoom />}
           {activeTab === 'books' && <RecommendedBooks />}
@@ -124,5 +151,6 @@ export function App() {
 
       </div>
     </div>
+    </>
   );
 }
