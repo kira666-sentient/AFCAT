@@ -79,7 +79,7 @@ export function App() {
       </div>
 
       {/* Main App Container */}
-      <div className="hidden lg:block min-h-screen relative text-slate-800 flex flex-col selection:bg-sky-200 selection:text-sky-900">
+      <div className="hidden lg:flex min-h-screen relative text-slate-800 flex-col selection:bg-sky-200 selection:text-sky-900">
       
       {/* Calm Animated CSS Background */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-serene-anim">
